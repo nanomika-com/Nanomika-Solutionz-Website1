@@ -6,8 +6,7 @@
  ['Introduction','Prof. Sadhan Kumar Ghosh','The introduction highlighted Prof. Ghosh’s work on zero waste in schools through the Catch Them Young initiative.'],
  ['Plenary talk','Prof. Sadhan Kumar Ghosh','Prof. Ghosh opens his plenary talk on waste valorisation and circular economy strategies.'],
  ['Resource person','Dr. Sharadia Dey','Dr. Dey’s introduction highlighted her research on air quality, human health and the use of machine learning to predict air pollution.'],
- ['Vote of thanks','Closing remarks','Nanomika thanked the speakers and participants for their contributions to the webinar.'],
- ['Participants','Faces of the webinar','A selection of participants and speakers from the live webinar on 19 December 2026.']
+ ['Vote of thanks','Closing remarks','Nanomika thanked the speakers and participants for their contributions to the webinar.']
  ];
  let i=2;
  function show(n){
@@ -35,10 +34,5 @@
   area.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
   area.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],x=t.clientX-start.clientX;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(t.clientY-start.clientY))show(i+(x<0?1:-1));start=null},{passive:true});
  }
- function openParticipants(){
-  if(location.hash==='#participants'){show(picks.length-1);root.scrollIntoView({block:'start',behavior:'instant'});}
-  else show(i);
- }
- openParticipants();
- window.addEventListener('hashchange',openParticipants);
+ show(i);
 })();

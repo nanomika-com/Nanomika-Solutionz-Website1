@@ -19,19 +19,18 @@
 .g-live:empty{display:none}
 .g-live img{width:100%;min-width:0;border-radius:10px}
 .g-live img:nth-last-child(2),.g-live img+img{width:calc(50% - 4px)}
-.g-film{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:20px}
-#gallery .g-film button{display:flex;flex-direction:column;gap:9px;text-align:left;font-size:14px;font-weight:650;color:#36534b;line-height:1.25}
+.g-film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+#gallery .g-film button{display:grid;align-items:center;min-width:0}
 .g-film img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#042a24;border-radius:10px;opacity:.84}
 .g-film button[aria-pressed=true] img,.g-film button:hover img{opacity:1;outline:3px solid #07805a;outline-offset:2px}
-.g-film b{color:#067050;margin-right:6px;font-size:12px}
+
 #gallery dialog{background:#041f1c;color:white;border:0;border-radius:18px;width:min(1200px,96vw);max-width:96vw;padding:18px}
 #gallery dialog::backdrop{background:#021515e8}
 #gallery dialog img{width:100%;max-height:70dvh;object-fit:contain;margin:15px auto}
 #gallery dialog .g-controls{justify-content:center}
 body:has(#gallery dialog[open]){overflow:hidden}
 @media(max-width:880px){.g-panel{grid-template-columns:1fr;gap:20px}.g-live{float:right;margin:0 0 8px 16px;width:34%}.g-film{gap:10px}#gallery .g-film button{font-size:12px}}
-@media(max-width:580px){#gallery .g-head{align-items:end}#gallery .g-head h2{font-size:26px}#gallery .g-controls{gap:5px}.g-head output{display:none}.g-film span{font-size:0}.g-film img{border-radius:5px}.g-film span b{font-size:12px;margin:0}.g-film span{text-align:center;width:100%}.g-live{float:none;width:80%;margin:0 auto 16px}.g-live img:only-child{max-width:185px;margin:auto}#gallery .g-copy p{font-size:15px}#gallery .g-frame{border-radius:7px}#gallery dialog{padding:10px}.g-zoom{padding:4px;right:4px;bottom:4px}}
+@media(max-width:580px){#gallery .g-head{align-items:end}#gallery .g-head h2{font-size:26px}#gallery .g-controls{gap:5px}.g-head output{display:none}.g-film img{border-radius:5px}.g-live{float:none;width:80%;margin:0 auto 16px}.g-live img:only-child{max-width:185px;margin:auto}#gallery .g-copy p{font-size:15px}#gallery .g-frame{border-radius:7px}#gallery dialog{padding:10px}.g-zoom{padding:4px;right:4px;bottom:4px}}
 @media(max-width:580px){#gallery{display:flex;flex-direction:column}#gallery .g-head{order:-2}.g-film{order:-1;margin:0 0 12px}.g-film button{min-height:48px}}
 
-@media(max-width:1000px){.g-film{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px}}
-@media(max-width:580px){.g-film{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.g-film img{aspect-ratio:1.2;object-fit:contain}}
+@media(max-width:580px){.g-film{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.g-film img{aspect-ratio:1.2;object-fit:contain}}
