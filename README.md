@@ -31,7 +31,6 @@ This is a static website and can be deployed on GitHub Pages, Netlify, Vercel, o
 - Removed Green Energy System Concept / Integrated Reactor Architecture section.
 - Removed Water Filter Key Features section and mockup-caption sentence.
 - Removed Products-page "From scientific innovation to market deployment" section and image.
-- Updated Dr. Kajari Dutta and Dr. Susmita Das designations to Founder and Director.
 - Added company email: contact@nanomika.com.
 
 - R&D & IP page: removed the Selected IP Portfolio section and all content within that section.
