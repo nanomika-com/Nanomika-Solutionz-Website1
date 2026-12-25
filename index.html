@@ -62,7 +62,7 @@
 <script>
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || location.hash || document.referrer.startsWith(location.origin + '/')) return;
+  if (reduced.matches || location.hash || (document.referrer.startsWith(location.origin + '/') && performance.getEntriesByType('navigation')[0]?.type !== 'reload')) return;
   const panel = document.createElement('div');
   panel.innerHTML = `
     <style>
@@ -77,7 +77,20 @@
   panel.id = 'nm-opening';
   const canvas = panel.querySelector('canvas'), ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const label = panel.querySelector('section'), logo = new Image();
+  const label = panel.querySelector('section');
+  // Local vector outlines keep the opening independent of image downloads.
+  const mark = new Path2D('M54 314V62L218.5 190V250L110 162V269Z M215.5 59L280 14V101Q280 115 267 121C241 133 223 148 219 185Q215.5 182 215.5 176Z M228.5 265V227Q228.5 209 247 207Q267 205 280 196V309Z');
+  const leafPath = new Path2D('M229.5 199.5C237 132 285 133 318 107C321 152 301 197 239 198.5Q277 177 286.5 154C270 176 251 184 229.5 199.5Z');
+  function paintLogo(context,x,y,width) {
+    context.save();
+    context.translate(x,y);
+    context.scale(width/350,width/350);
+    context.fillStyle = '#05245b';
+    context.fill(mark);
+    context.fillStyle = '#508f15';
+    context.fill(leafPath);
+    context.restore();
+  }
   let frame, closed = false, start, points = [], w, h, size, cx, cy;
   function finish(immediate = false) {
     if (closed) return;
@@ -165,7 +178,7 @@
     if (reveal) {
       ctx.globalAlpha = reveal;
       ctx.globalCompositeOperation = 'multiply';
-      ctx.drawImage(logo,cx-size/2,cy-size/2,size,size);
+      paintLogo(ctx,cx-size/2,cy-size/2,size,size);
       ctx.globalCompositeOperation = 'source-over';
     }
     // Sunlight travels from the stem to the tip of the leaf.
@@ -187,22 +200,19 @@
     label.style.transform = 'translateY('+((1-fade)*18)+'px)';
     frame = requestAnimationFrame(draw);
   }
-  logo.onerror = skip;
-  logo.onload = () => {
+  {
     if (closed) return;
     const sample = document.createElement('canvas');
     sample.width = sample.height = 56;
     const c = sample.getContext('2d');
-    c.drawImage(logo,0,0,56,56);
+    paintLogo(c,0,0,56);
     const pixels = c.getImageData(0,0,56,56).data;
     for(let i=0;i<56*56;i++) {
       if (pixels[i*4+3]>128 && pixels[i*4]<145)
         points.push([(i%56+.5)/56-.5,(Math.floor(i/56)+.5)/56-.5,pixels[i*4+1]>90,Math.random()]);
     }
     frame = requestAnimationFrame(draw);
-  };
-  logo.src = 'assets/images/nanomika-logo.png';
-  setTimeout(() => { if (!start) skip(); }, 1100);
+  }
 })();
 </script>
 
