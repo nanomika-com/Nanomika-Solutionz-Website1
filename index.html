@@ -57,6 +57,50 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="stylesheet" href="assets/events.css">
+<style>
+body{font-family:"Segoe UI",Arial,sans-serif}
+.nav-links{gap:clamp(8px,1vw,17px);font-size:clamp(12px,1vw,14px)}
+.nav-inner{padding:12px 0}
+.nav-links a{white-space:nowrap}
+.nav-links a:first-child{border-color:#28af79}
+.brand small{white-space:nowrap}
+.banner{background:#061c35;color:white;position:relative;isolation:isolate;overflow:hidden}
+.film{position:absolute;inset:0 0 0 auto;width:68%;height:100%;object-fit:cover;z-index:-3}
+.banner:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#061c35 30%,rgba(6,28,53,.95) 37%,rgba(6,28,53,.7) 47%,rgba(6,28,53,.15) 64%,transparent 78%),linear-gradient(0deg,#04172fc9,transparent 32%)}
+.inside{min-height:clamp(575px,44vw,735px);display:flex;flex-direction:column;justify-content:center;padding:65px 0 84px}
+.banner .kicker{font-size:12px;color:#85efdc;display:flex;align-items:center;gap:13px;letter-spacing:2px}
+.banner .kicker:before{content:"";width:32px;height:2px;background:#56daaa}
+.banner h1{font-size:clamp(46px,4.75vw,75px);line-height:1.04;letter-spacing:-.042em;margin:22px 0}
+.banner p{font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#e0ebf3;max-width:min(40vw,530px);margin:0 0 28px}
+.banner .cta-row{margin:0;gap:12px}
+.banner .btn{border-radius:8px;font-size:15px;padding:14px 19px}
+.banner .btn.primary{background:#40d69c;color:#042a2d}
+.banner .btn.primary:hover{background:#6de6b9}
+.controls{position:absolute;bottom:32px;right:max(4%,(100% - 1180px)/2);display:flex;align-items:center;gap:18px}
+.controls button{background:none;cursor:pointer;padding:0;color:white;border:none}
+.controls .play{border:1px solid #ffffffa6;width:40px;height:40px;border-radius:100%;display:grid;place-items:center;background:#06204144}
+.controls .play:hover{background:#062041ba}
+.controls .track{width:28px;height:30px;display:grid;align-items:center}
+.track:before{content:"";height:3px;background:linear-gradient(to right,#68efbf var(--fill,0%),#ffffff72 0)}
+.controls span{font-size:13px;font-weight:600;letter-spacing:.5px;text-shadow:0 1px 4px #00152b}
+.tracks{display:flex;gap:6px}
+.after{padding:55px 0}.after small{color:#135ca0;letter-spacing:3px;font-weight:800}
+.after h2{margin:10px 0;letter-spacing:-1px;font-size:clamp(26px,3vw,42px)}
+.links{display:flex;gap:24px;flex-wrap:wrap}.links a{color:#006650;font-weight:bold}
+details{margin:42px auto 0;border-top:1px solid #ddd;padding-top:16px;color:#526477;font-size:14px}summary{cursor:pointer}details a{text-decoration:underline}
+@media(max-width:1140px){.nav-links{display:none;position:absolute;left:0;top:100%;background:white;padding:20px;width:100%;flex-direction:column}.nav-links.open{display:flex}.menu-btn{display:block}}
+@media(max-width:820px){
+.topbar{font-size:11px;padding:6px}.nav-inner{padding:7px 0}.brand-logo{width:44px!important;height:44px!important}
+.film{width:100%;height:62vw;top:0}.banner:before{background:linear-gradient(0deg,#061c35 0%,transparent 52%);height:63vw}
+.inside{padding:56vw 0 35px;min-height:0}.banner p{max-width:100%;font-size:16px;margin-bottom:22px}.banner .kicker{font-size:10px;letter-spacing:1.2px;gap:7px}.banner .kicker:before{width:18px}
+.banner h1{font-size:clamp(34px,10.2vw,60px);margin:15px 0}
+.controls{top:calc(50vw - 48px);bottom:auto;left:4%;right:4%;gap:10px}.controls span{margin-right:auto;font-size:11px;max-width:42%;line-height:1.15;text-shadow:0 1px 4px #00152b}.controls .track{width:13px}
+.banner .btn{font-size:13px;padding:12px}.banner .cta-row{gap:8px}.after{padding-top:34px}}
+@media(max-width:820px){.controls{gap:7px;top:calc(50vw - 50px)}.tracks{gap:4px}.controls span{font-size:12px;max-width:47%;letter-spacing:0}.controls .play{flex-shrink:0}.banner:before{background:linear-gradient(0deg,#061c35 0%,#061c3580 25%,transparent 55%)}}
+@media(max-width:355px){.controls .track{width:10px}.controls .play{width:34px;height:34px}.controls span{font-size:11px}}
+
+#technology{scroll-margin-top:85px}.credits{padding:0 0 24px}.credits a{color:#166d66}.controls[hidden]{display:none}
+</style>
 </head>
 <body>
 <script>
@@ -241,20 +285,38 @@
 </nav>
 
 
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="kicker">Research → Prototype → Commercial Impact</div>
-      <h1>Nanotechnology Transforming Waste into Value.</h1>
-      <p><b>Clean Water. Green Energy. Advanced Healthcare.</b><br>Nanomika develops functional nanomaterials and membrane technologies for sustainable water purification, wastewater remediation, green hydrogen generation and healthcare applications.</p>
-      <div class="cta-row"><a class="btn primary" href="green-energy.html">Explore Our Technologies</a><a class="btn secondary" href="collaborate.html">Partner With Us</a></div>
-    </div>
-    <div class="hero-product-wrap" aria-label="Green Energy product concept image">
-      <img src="assets/images/green-energy-product.png" alt="Green Energy wastewater purification and green hydrogen system concept">
-    </div>
-  </div>
+<header class="banner">
+<video class="film" poster="assets/images/vision-poster.jpg" muted playsinline loop preload="auto" aria-label="Wastewater recovery, a scientist’s gloved hand using a pipette, river water purification, nano filtration, clean drinking water, hydrogen fuel cell bus and truck, and health sciences"><source src="assets/nanomika-vision.mp4" type="video/mp4"></video>
+<div class="container inside">
+<div class="kicker">Research → Prototype → Commercial impact</div>
+<h1>Nanotechnology<br>Transforming<br>Waste into Value.</h1>
+<p>Nanomika develops nanomaterials and membranes for clean drinking water, green hydrogen production and self-cleaning surfaces in healthcare settings.</p>
+<div class="cta-row"><a class="btn primary" href="#technology">Explore Our Technologies &nbsp; ↓</a><a class="btn secondary" href="collaborate.html">Partner With Us</a></div>
+</div>
+<div class="controls"><span>Turning wastewater into value</span><div class="tracks"></div><button class="play" aria-label="Play video"></button></div>
 </header>
-<section class="section">
+<script>
+(()=>{
+const q=s=>document.querySelector(s),v=q('video'),btn=q('.play'),names=['Turning wastewater into value','Materials research','River water purification','Nano filtration','Clean drinking water','Green energy','Health sciences'];
+
+const bars=names.map((name,i)=>{let el=document.createElement('button');el.className='track';el.setAttribute('aria-label','Show '+name);el.onclick=()=>{v.currentTime=i*5;draw()};q('.tracks').append(el);return el});
+function draw(){let t=v.currentTime; q('.controls span').textContent=names[Math.floor((t+.5)/5)%7];bars.forEach((el,i)=>el.style.setProperty('--fill',Math.min(100,Math.max(0,(t-i*5)*100/5))+'%'))}
+function icon(){btn.setAttribute('aria-label',v.paused?'Play video':'Pause video');btn.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="white"><path d="'+(v.paused?'M3 1L15 8 3 15Z':'M3 2H6V14H3ZM10 2H13V14H10Z')+'"/></svg>'}
+btn.onclick=()=>v.paused?v.play().catch(icon):v.pause();v.onplay=v.onpause=icon;v.ontimeupdate=draw;icon();draw();v.muted=true;
+const opening=document.getElementById('nm-opening');
+function startFilm(){
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(icon);
+}
+if(opening){
+ const watcher=new MutationObserver(()=>{
+  if(!opening.isConnected){watcher.disconnect();startFilm()}
+ });
+ watcher.observe(document.body,{childList:true});
+}else startFilm();
+v.querySelector('source').addEventListener('error',()=>{q('.controls').hidden=true});
+})();
+</script>
+<section class="section" id="technology">
   <div class="container">
     <div class="section-head"><div><div class="kicker" style="color:var(--blue)">What we do</div><h2>Three technology verticals. One sustainability mission.</h2></div><p>Commercially focused, research-driven solutions designed around functional nanomaterials, membrane engineering and circular resource use.</p></div>
     <div class="cards">
@@ -283,6 +345,8 @@
 
 
 <section id="outreach" class="container outreach"><div class="bar"><h2>Latest event</h2><a class="more" href="events.html">Events &amp; Outreach →</a></div><div class="cover"><div><div class="label">Past webinar &nbsp; / &nbsp; 19 December 2026</div><h2>Rethinking Waste</h2><p>Valorisation and Circular Economy Strategies</p><a class="action" href="rethinking-waste.html">Explore the webinar <span aria-hidden="true">→</span></a></div></div></section>
+<div class="container credits"><details><summary>Video credits</summary><p>The clips illustrate the sectors and do not show Nanomika staff, facilities or products. The Green energy scene combines AI-generated hydrogen vehicle imagery with real motorway footage. The wastewater, membrane and coating animations are original concept illustrations. They do not demonstrate filtration performance or clinical effectiveness.</p>
+<a href="https://www.pexels.com/video/a-female-scientist-using-a-pipette-in-a-biosafety-cabinet-8863361/">Pexels 8863361</a> · <a href="https://mixkit.co/free-stock-video/aerial-view-of-a-large-river-43605/">Mixkit 43605</a> · <a href="https://mixkit.co/license/#videoFree">Mixkit Free License</a> | <a href="https://www.pexels.com/video/filling-a-glass-of-water-4484511/">Pexels 4484511</a> · <a href="https://www.pexels.com/video/a-sharing-room-in-the-hospital-5203513/">Pexels 5203513</a> · <a href="https://www.pexels.com/video/driving-on-empty-highway-12688522/">Pexels 12688522</a> · <a href="https://www.pexels.com/license/">Pexels licence</a></details></div>
 <footer>
   <div class="container footer-grid">
     <div>
