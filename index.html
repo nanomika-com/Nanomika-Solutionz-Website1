@@ -66,17 +66,14 @@
   const panel = document.createElement('div');
   panel.innerHTML = `
     <style>
-      #nm-opening {position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,white 19%,#f8fcfc 49%,transparent 82%),linear-gradient(108deg,#d9eefb,#f8fdfa 53%,#e1f6dc);overflow:hidden;transition:opacity .48s}
+      #nm-opening {position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,white 19%,#f8fcfc 49%,transparent 82%),linear-gradient(108deg,#d9eefb,#f8fdfa 53%,#e1f6dc);overflow:hidden;transition:opacity .8s}
       #nm-opening canvas {width:100%;height:100%;display:block}
-      #nm-opening button {position:absolute;right:5%;bottom:6%;background:#ffffffad;border:1px solid #12355235;color:#123552;border-radius:30px;padding:12px 19px;font:14px system-ui;cursor:pointer}
-      #nm-opening button:hover {background:white}
       #nm-opening section {position:absolute;top:61%;left:0;width:100%;padding:0;text-align:center;background:none;opacity:0;font-family:Arial,sans-serif;color:#062456}
       #nm-opening strong {display:block;font-size:min(9vw,7vh,76px);line-height:1.25;letter-spacing:.14em;text-indent:.14em}
       #nm-opening span {display:block;font-size:clamp(14px,2.25vmin,26px);line-height:1.45;color:#265c4c;max-width:88%;margin:1.4vh auto 0;text-wrap:balance}
     </style>
     <canvas aria-hidden="true"></canvas>
-    <section><strong>NANOMIKA</strong><span>Nanotechnology for a sustainable future<br>Clean water · Green energy</span></section>
-    <button type="button">Skip intro &nbsp; →</button>`;
+    <section><strong>NANOMIKA</strong><span>Nanotechnology for a sustainable future</span></section>`;
   panel.id = 'nm-opening';
   const canvas = panel.querySelector('canvas'), ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -94,19 +91,18 @@
     else {
       panel.style.opacity = 0;
       panel.style.pointerEvents = 'none';
-      setTimeout(() => panel.remove(), 520);
+      setTimeout(() => panel.remove(), 810);
     }
   }
   function skip() { finish(true); }
   function key(e) {
     if (['Escape','Tab','Enter',' ','ArrowDown','PageDown'].includes(e.key)) skip();
   }
-  panel.querySelector('button').onclick = skip;
   window.addEventListener('keydown', key);
   window.addEventListener('wheel', skip, {passive:true});
   window.addEventListener('touchmove', skip, {passive:true});
   window.addEventListener('pagehide', skip);
-  setTimeout(skip, 5500);
+  setTimeout(skip, 9400);
   document.body.append(panel);
   const ease = x => (x = Math.max(0,Math.min(1,x)), x*x*(3-2*x));
   const dot = (x,y,r) => {
@@ -117,7 +113,8 @@
   function draw(now) {
     if (closed) return;
     start ??= now;
-    const t = (now-start)/1000;
+    // Stretch the original motion to 7.2 seconds, then fade for 0.8 seconds.
+    const t = (now-start)*4.25/7200;
     if (t >= 4.25 || reduced.matches) return finish(reduced.matches);
     if (w !== innerWidth || h !== innerHeight) {
       w = innerWidth; h = innerHeight;
