@@ -59,6 +59,155 @@
 <link rel="stylesheet" href="assets/events.css">
 </head>
 <body>
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || location.hash || document.referrer.startsWith(location.origin + '/')) return;
+  const panel = document.createElement('div');
+  panel.innerHTML = `
+    <style>
+      #nm-opening {position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,white 19%,#f8fcfc 49%,transparent 82%),linear-gradient(108deg,#d9eefb,#f8fdfa 53%,#e1f6dc);overflow:hidden;transition:opacity .48s}
+      #nm-opening canvas {width:100%;height:100%;display:block}
+      #nm-opening button {position:absolute;right:5%;bottom:6%;background:#ffffffad;border:1px solid #12355235;color:#123552;border-radius:30px;padding:12px 19px;font:14px system-ui;cursor:pointer}
+      #nm-opening button:hover {background:white}
+      #nm-opening section {position:absolute;top:61%;left:0;width:100%;padding:0;text-align:center;background:none;opacity:0;font-family:Arial,sans-serif;color:#062456}
+      #nm-opening strong {display:block;font-size:min(9vw,7vh,76px);line-height:1.25;letter-spacing:.14em;text-indent:.14em}
+      #nm-opening span {display:block;font-size:clamp(14px,2.25vmin,26px);line-height:1.45;color:#265c4c;max-width:88%;margin:1.4vh auto 0;text-wrap:balance}
+    </style>
+    <canvas aria-hidden="true"></canvas>
+    <section><strong>NANOMIKA</strong><span>Nanotechnology for a sustainable future<br>Clean water · Green energy</span></section>
+    <button type="button">Skip intro &nbsp; →</button>`;
+  panel.id = 'nm-opening';
+  const canvas = panel.querySelector('canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const label = panel.querySelector('section'), logo = new Image();
+  let frame, closed = false, start, points = [], w, h, size, cx, cy;
+  function finish(immediate = false) {
+    if (closed) return;
+    closed = true;
+    cancelAnimationFrame(frame);
+    window.removeEventListener('keydown', key);
+    window.removeEventListener('wheel', skip);
+    window.removeEventListener('touchmove', skip);
+    window.removeEventListener('pagehide', skip);
+    if (immediate) panel.remove();
+    else {
+      panel.style.opacity = 0;
+      panel.style.pointerEvents = 'none';
+      setTimeout(() => panel.remove(), 520);
+    }
+  }
+  function skip() { finish(true); }
+  function key(e) {
+    if (['Escape','Tab','Enter',' ','ArrowDown','PageDown'].includes(e.key)) skip();
+  }
+  panel.querySelector('button').onclick = skip;
+  window.addEventListener('keydown', key);
+  window.addEventListener('wheel', skip, {passive:true});
+  window.addEventListener('touchmove', skip, {passive:true});
+  window.addEventListener('pagehide', skip);
+  setTimeout(skip, 5500);
+  document.body.append(panel);
+  const ease = x => (x = Math.max(0,Math.min(1,x)), x*x*(3-2*x));
+  const dot = (x,y,r) => {
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fill();
+  };
+  function draw(now) {
+    if (closed) return;
+    start ??= now;
+    const t = (now-start)/1000;
+    if (t >= 4.25 || reduced.matches) return finish(reduced.matches);
+    if (w !== innerWidth || h !== innerHeight) {
+      w = innerWidth; h = innerHeight;
+      const ratio = Math.min(devicePixelRatio || 1,3,Math.sqrt(9000000/(w*h)));
+      canvas.width = w*ratio; canvas.height = h*ratio;
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      size = Math.min(w*.58,h*.42);
+      cx = w/2; cy = h*.36;
+    }
+    ctx.clearRect(0,0,w,h);
+    // Two rolling molecular sheets, with bonds shared by adjacent cells.
+    for (const side of [-1,1]) {
+      const pitch = Math.max(23,Math.min(w,h)*.05);
+      const color = side<0 ? '#197bb2' : '#579d22';
+      ctx.fillStyle = ctx.strokeStyle = color;
+      const pos = (i,j) => {
+        const u = i*pitch*1.5 + ((i+j)&1)*pitch*.5;
+        const v = j*pitch*.866;
+        return [side<0?u:w-u,h*.49+v*.74+Math.sin(u/w*8+t*.85+side+v/h*2)*h*.115];
+      };
+      for(let i=-1;i<w*.46/(pitch*1.5);i++) {
+        for(let j=-9;j<=9;j++) {
+          const [x,y] = pos(i,j);
+          const a = ease(1-Math.abs(j)/10)*ease(1-i*pitch*1.5/(w*.45));
+          ctx.globalAlpha = .32*a;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(x,y); ctx.lineTo(...pos(i,j+1));
+          if ((i+j)&1) {ctx.moveTo(x,y);ctx.lineTo(...pos(i+1,j));}
+          ctx.stroke();
+          ctx.globalAlpha = .78*a;
+          dot(x,y,pitch*(.062+.047*Math.sin(i*23+j*11+t*2)));
+        }
+      }
+    }
+    const reveal = ease((t-1.35)/.67);
+    if (reveal < 1) {
+      for (const [x,y,leaf,k] of points) {
+        const f = 1-ease((t+.24-k*.54-(leaf?.32:0))/1.36);
+        const angle = k*52+t*2.2;
+        ctx.globalAlpha = (1-reveal)*(.92-.5*f);
+        ctx.fillStyle = leaf?'#579914':'#082961';
+        dot(cx+size*x+f*((leaf?1:-1)*w*(.19+k*.31)+size*.2*Math.cos(angle)),
+            cy+size*y+f*(Math.sin(angle)*h*.24+Math.cos(k*123)*h*.16),
+            Math.max(.9,size*(.011-.006*f)));
+      }
+    }
+    if (reveal) {
+      ctx.globalAlpha = reveal;
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(logo,cx-size/2,cy-size/2,size,size);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    // Sunlight travels from the stem to the tip of the leaf.
+    const glow = Math.sin(Math.PI*ease((t-1.52)/1.47));
+    if (glow>.001) {
+      const s = ease((t-1.73)/.95), x = cx+size*(.16+.25*s), y = cy+size*(.065-.26*s);
+      const light = ctx.createRadialGradient(x,y,0,x,y,size*.37);
+      light.addColorStop(0,'#fffde0'); light.addColorStop(.12,'#ffeb77bc');
+      light.addColorStop(.42,'#d5fc6544'); light.addColorStop(1,'#fff98000');
+      ctx.globalAlpha = glow; ctx.fillStyle = light; dot(x,y,size*.37);
+      ctx.fillStyle = '#f1be35';
+      for(let i=0;i<42;i++){
+        const r = size*(.04+s*.46)*((i*31%43)/43);
+        dot(x+r*Math.cos(i*2.4),y+r*Math.sin(i*2.4),size*.005);
+      }
+    }
+    const fade = ease((t-1.42)/.76);
+    label.style.opacity = fade;
+    label.style.transform = 'translateY('+((1-fade)*18)+'px)';
+    frame = requestAnimationFrame(draw);
+  }
+  logo.onerror = skip;
+  logo.onload = () => {
+    if (closed) return;
+    const sample = document.createElement('canvas');
+    sample.width = sample.height = 56;
+    const c = sample.getContext('2d');
+    c.drawImage(logo,0,0,56,56);
+    const pixels = c.getImageData(0,0,56,56).data;
+    for(let i=0;i<56*56;i++) {
+      if (pixels[i*4+3]>128 && pixels[i*4]<145)
+        points.push([(i%56+.5)/56-.5,(Math.floor(i/56)+.5)/56-.5,pixels[i*4+1]>90,Math.random()]);
+    }
+    frame = requestAnimationFrame(draw);
+  };
+  logo.src = 'assets/images/nanomika-logo.png';
+  setTimeout(() => { if (!start) skip(); }, 1100);
+})();
+</script>
 
 <div class="topbar">Advanced Nanotechnology for Clean Water, Green Energy & Healthcare</div>
 <nav class="nav">
